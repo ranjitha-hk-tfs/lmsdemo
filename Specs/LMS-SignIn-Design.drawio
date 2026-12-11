@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Codex" version="24.7.17" type="device">
+  <diagram id="lms-flow" name="Sign-in and dashboards">
+    <mxGraphModel dx="1450" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;LMS sign-in &amp;amp; role dashboards&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=28;fontColor=#142339;" vertex="1" parent="1">
+          <mxGeometry x="55" y="20" width="900" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Draft design · Based on the supplied sketch and Specs/SignIn.md · Dashed items require product decisions" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#526176;" vertex="1" parent="1">
+          <mxGeometry x="55" y="66" width="1100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="login" value="&lt;b&gt;1. Login screen&lt;/b&gt;&lt;br&gt;&lt;br&gt;Email&lt;br&gt;Password&lt;br&gt;User type: Student / Faculty / Admin&lt;br&gt;&lt;br&gt;&lt;b&gt;[ Sign In ]&lt;/b&gt;&lt;br&gt;Validation and loading state" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#63758b;align=left;spacing=18;fontSize=15;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="150" width="270" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="&lt;b&gt;2. Backend authentication&lt;/b&gt;&lt;br&gt;&lt;br&gt;Validate credentials&lt;br&gt;Verify assigned role on server&lt;br&gt;Create secure session" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f0fb;strokeColor=#608bb7;align=left;spacing=16;fontSize=15;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="420" y="165" width="275" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="failure" value="&lt;b&gt;Sign-in unsuccessful&lt;/b&gt;&lt;br&gt;Show general error; no session&lt;br&gt;Retry or use available reset flow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2ed;strokeColor=#d58b78;align=left;spacing=14;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="420" y="365" width="275" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="route" value="&lt;b&gt;3. Authorized routing&lt;/b&gt;&lt;br&gt;Choose destination from verified server role&lt;br&gt;Authorized return page takes precedence" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf6f0;strokeColor=#75a487;align=left;spacing=16;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="790" y="175" width="300" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="student" value="&lt;b&gt;Student dashboard&lt;/b&gt;&lt;br&gt;&lt;br&gt;• View available / enrolled courses&lt;br&gt;• Add or enroll in a course*&lt;br&gt;• View assignments*" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf3ff;strokeColor=#6e9cca;align=left;spacing=18;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="70" y="560" width="340" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="faculty" value="&lt;b&gt;Faculty dashboard&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Manage assigned courses&lt;br&gt;• Review learner progress&lt;br&gt;• Assignments / add student*" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf8f1;strokeColor=#75a487;align=left;spacing=18;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="485" y="560" width="340" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="&lt;b&gt;Admin dashboard&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Manage users and roles&lt;br&gt;• Review and publish courses&lt;br&gt;• Add faculty / courses / students*" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e6;strokeColor=#d3a36f;align=left;spacing=18;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="900" y="560" width="340" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="signup" value="&lt;b&gt;New user account request*&lt;/b&gt;&lt;br&gt;&lt;br&gt;Name · Email · Password&lt;br&gt;Proposed fields: user type, course, remarks&lt;br&gt;&lt;br&gt;Availability and provisioning policy TBD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#98a6b6;dashed=1;align=left;spacing=16;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="145" width="290" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;* Open decisions&lt;/b&gt; · Sketch proposes account creation, course addition, assignments and user management. Confirm permissions and MVP scope. Self-selection must not grant privileged roles. Existing course-interest registration does not create an account." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9e8;strokeColor=#d9bb72;align=left;spacing=16;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="70" y="805" width="1330" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Submit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=12;" edge="1" parent="1" source="login" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Invalid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=12;" edge="1" parent="1" source="auth" target="failure">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Verified" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=12;" edge="1" parent="1" source="auth" target="route">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Student" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=12;exitX=0.2;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="route" target="student">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Faculty" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="route" target="faculty">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Admin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=12;exitX=0.8;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="route" target="admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="New user*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=12;dashed=1;exitX=1;exitY=0;entryX=0;entryY=0;" edge="1" parent="1" source="login" target="signup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Retry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;endArrow=block;endFill=1;fontSize=12;dashed=1;" edge="1" parent="1" source="failure" target="login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

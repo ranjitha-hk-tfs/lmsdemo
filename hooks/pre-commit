@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git invokes this only after core.hooksPath is configured for this repository.
+npm run quality

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Review Report</title>
+  <style>
+    body{font:16px/1.6 system-ui,sans-serif;color:#242424;background:#f5f4f2;margin:0;padding:2rem 1rem}main{max-width:850px;margin:auto;background:white;border:1px solid #ddd;border-radius:12px;padding:clamp(1.25rem,4vw,2.5rem)}h1,h2{line-height:1.2}h1{margin-top:0}h2{border-top:1px solid #ddd;padding-top:1.5rem;margin-top:2rem}code{background:#f0efed;padding:.1rem .3rem;border-radius:3px}.meta{color:#555}.status{display:inline-block;padding:.2rem .6rem;border-radius:1rem;background:#e8f3ea;color:#20552a;font-weight:600;font-size:.85rem}li{margin:.45rem 0}
+  </style>
+</head>
+<body><main>
+  <h1>Code Review Report</h1>
+  <section id="gallery">
+    <h2>Gallery page</h2>
+    <p class="meta">Reviewed 10 December 2026 · Scope: Gallery component, navigation integration, and responsive styles. The Gallery was subsequently removed at the user's request; this section is retained as review history.</p>
+    <p><span class="status">No actionable findings identified</span></p>
+    <p>Reviewed the static gallery content, semantic headings and decorative artwork, hash navigation, and the responsive grid and call to action. The Gallery link preserves Registration immediately followed by External Data.</p>
+    <h3>Checks</h3>
+    <ul>
+      <li>Production build: <code>npm.cmd run build</code> passed outside the sandbox. The sandboxed attempt was blocked by Vite's Windows helper with <code>spawn EPERM</code>.</li>
+      <li>Code inspection: gallery cards use stable keys; decorative artwork is hidden from assistive technology; the course link uses the existing SPA navigation.</li>
+      <li>Responsive styles: inspected the two-column grid and single-column mobile breakpoint in <code>src/styles.css</code>.</li>
+    </ul>
+    <h3>Limitations</h3>
+    <p>Browser rendering, keyboard navigation, screen-reader behavior, and actual mobile and tablet layouts were not independently tested. The gallery uses static illustrative content rather than an external image source.</p>
+  </section>
+  <section id="resources">
+    <h2>Learning Resources page</h2>
+    <p class="meta">Reviewed 10 December 2026 · Scope: Resources component, navigation integration, and responsive styles.</p>
+    <p><span class="status">No actionable findings identified</span></p>
+    <p>Inspected <code>src/Resources.jsx</code>, its hash route and navigation entry in <code>src/main.jsx</code>, and the responsive rules in <code>src/styles.css</code>. The page uses a labelled section, semantic headings, stable list keys, and an existing internal course link. Registration remains immediately followed by External Data.</p>
+    <h3>Checks</h3>
+    <ul>
+      <li><code>npm.cmd run build</code> passed outside the sandbox.</li>
+      <li>Code inspection covered the three-, two-, and one-column breakpoints and the stacked mobile call to action.</li>
+      <li>Confirmed the Gallery component and navigation references were removed.</li>
+    </ul>
+    <h3>Limitations</h3>
+    <p>Browser rendering, keyboard navigation, screen-reader behavior, and actual device layouts were not independently tested. The page contains static guidance and does not fetch or submit data.</p>
+  </section>
+  <section id="course-tracks">
+    <h2>Course tracks and MEAN Stack detail</h2>
+    <p class="meta">Reviewed 10 December 2026 · Scope: track selection, detail view, catalog integration, and responsive styles.</p>
+    <p><span class="status">No actionable findings identified</span></p>
+    <p>Inspected <code>src/CourseTracks.jsx</code>, the Courses integration in <code>src/main.jsx</code>, and the track layout in <code>src/styles.css</code>. The MEAN detail lists MongoDB, Express.js, Angular, and Node.js. Buttons provide selection and return, and focus moves to the new view heading. The existing searchable sample catalog remains available on the course list.</p>
+    <h3>Checks</h3>
+    <ul><li><code>npm.cmd run build</code> passed outside the sandbox.</li><li>Inspected the three-, two-, and one-column responsive rules and the existing keyboard focus styles.</li></ul>
+    <h3>Limitations</h3>
+    <p>The browser access host was unavailable, so visual layout, keyboard interactions, and mobile and tablet behavior were not independently tested in a browser. MERN and Full Stack details are marked as coming soon.</p>
+  </section>
+  <section id="course-detail">
+    <h2>Course catalog and detail view</h2>
+    <p class="meta">Reviewed 10 December 2026 · Scope: sample catalog, course details, navigation, and responsive styling.</p>
+    <h3>Remaining finding</h3>
+    <p><strong>High — Enrollment and learning are not implemented.</strong> <code>src/CourseDetail.jsx</code> disables enrollment because the application has no authentication, checkout, verified payment, or enrollment backend. The course player, progress, assessments, certificates, and instructor/administrator workflows are also unavailable. Implement these services and their authorization and payment verification before enabling enrollment; approved content and policies are also required.</p>
+    <h3>Checks</h3>
+    <ul><li><code>npm.cmd run build</code> passed outside the sandbox after the final changes.</li><li>Inspected search and category filtering, the no-results reset, detail and return controls, focus handling, and responsive layout rules.</li><li>Sample syllabuses, outcomes, and prices are identified as illustrative; instructors are not represented as approved.</li></ul>
+    <h3>Limitations</h3>
+    <p>Browser rendering, keyboard and screen-reader behavior, device layouts, and end-to-end interaction were not independently tested. The catalog is local static data rather than a published course API.</p>
+  </section>
+  <section id="registration-dashboard">
+    <h2>Registration dashboard</h2>
+    <p class="meta">Reviewed 10 December 2026 · Scope: aggregate API, dashboard view, footer navigation, responsive styles, and tests.</p>
+    <h3>Remaining finding</h3>
+    <p><strong>High — Dashboard aggregates are not access-controlled.</strong> <code>server/app.js</code> exposes <code>GET /api/dashboard</code> without authentication because the application does not yet have an authentication or role system. Registration totals and course/location groupings are available to anyone who can reach the API. Before deploying beyond a trusted local environment, restrict the endpoint and dashboard to authorized administrators.</p>
+    <h3>Checks</h3>
+    <ul><li>Production build and rendering/API tests passed. Tests cover tied leaders, loading, empty results, and a database-error response.</li><li>Database integration checks compared the endpoint with independent queries against the existing 13 registrations and verified empty and tied cases in a temporary table; test changes were rolled back.</li><li>Server-rendered output was compared with all 19 course and location bars and their counts from the database-backed endpoint.</li><li>Inspected the labeled bar lists, numeric values, error and retry states, and responsive grid rules.</li></ul>
+    <h3>Limitations</h3>
+    <p>The browser access host was unavailable, so visual layout, live interactions, keyboard behavior, and screen-reader output were not independently verified in a browser. The API returns aggregated data but has no role enforcement.</p>
+  </section>
+</main></body>
+</html>

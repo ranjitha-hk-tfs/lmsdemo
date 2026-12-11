@@ -1,0 +1,2 @@
+*.pdf binary
+hooks/pre-commit text eol=lf
